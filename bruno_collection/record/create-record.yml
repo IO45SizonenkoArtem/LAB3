@@ -1,0 +1,47 @@
+info:
+  name: "Create Record - Default Currency"
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{baseUrl}}/record"
+  body:
+    type: json
+    data: |-
+      {
+        "user_id": {{userId}},
+        "category_id": {{categoryId}},
+        "amount": 149.99
+      }
+  headers:
+    - name: Content-Type
+      value: application/json
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        if (res.status === 201) bru.setVar("recordId", res.body.id);
+    - type: tests
+      code: |-
+        test("status is 201", function () {
+          expect(res.status).to.equal(201);
+        });
+
+        test("uses user default currency (USD)", function () {
+          expect(res.body.currency).to.equal("USD");
+        });
+
+        test("has created_at", function () {
+          expect(res.body).to.have.property("created_at");
+        });
+
+settings:
+  encodeUrl: true
+
+docs: |-
+  Валюта не передана -> застосовується `default_currency` користувача (USD).
+
+  Спершу виконайте Get Currencies, Create User та Create Category.

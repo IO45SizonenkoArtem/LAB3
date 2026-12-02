@@ -1,0 +1,20 @@
+info:
+  name: "Get Currency - Not Found"
+  type: http
+  seq: 6
+
+http:
+  method: GET
+  url: "{{baseUrl}}/currency/999999"
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("status is 404", function () {
+          expect(res.status).to.equal(404);
+        });
+
+settings:
+  encodeUrl: true

@@ -1,0 +1,28 @@
+info:
+  name: "Get Records - No Query Params (400)"
+  type: http
+  seq: 13
+
+http:
+  method: GET
+  url: "{{baseUrl}}/record"
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("status is 400", function () {
+          expect(res.status).to.equal(400);
+        });
+
+        test("descriptive error payload", function () {
+          expect(res.body.error).to.equal("invalid_request");
+          expect(res.body.message).to.equal("At least one query parameter ('user_id' or 'category_id') is required for filtration");
+        });
+
+settings:
+  encodeUrl: true
+
+docs: |-
+  Без query-параметрів -> 400 з описовим JSON-повідомленням.

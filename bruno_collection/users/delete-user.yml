@@ -1,0 +1,23 @@
+info:
+  name: "Delete User"
+  type: http
+  seq: 9
+
+http:
+  method: DELETE
+  url: "{{baseUrl}}/user/{{tempUserId}}"
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("status is 204", function () {
+          expect(res.status).to.equal(204);
+        });
+
+settings:
+  encodeUrl: true
+
+docs: |-
+  Видаляє користувача (записи видаляються каскадом). Відповідь 204 без тіла.

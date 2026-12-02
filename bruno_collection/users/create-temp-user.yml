@@ -1,0 +1,36 @@
+info:
+  name: "Create Temp User (for delete)"
+  type: http
+  seq: 5
+
+http:
+  method: POST
+  url: "{{baseUrl}}/user"
+  body:
+    type: json
+    data: |-
+      {
+        "name": "Temp User",
+        "default_currency_id": {{usdCurrencyId}}
+      }
+  headers:
+    - name: Content-Type
+      value: application/json
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        if (res.status === 201) bru.setVar("tempUserId", res.body.id);
+    - type: tests
+      code: |-
+        test("status is 201", function () {
+          expect(res.status).to.equal(201);
+        });
+
+settings:
+  encodeUrl: true
+
+docs: |-
+  Допоміжний користувач, якого видаляє запит Delete User.

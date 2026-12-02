@@ -1,0 +1,24 @@
+info:
+  name: "Get Records by category_id"
+  type: http
+  seq: 11
+
+http:
+  method: GET
+  url: "{{baseUrl}}/record?category_id={{categoryId}}"
+  params:
+    - name: category_id
+      value: "{{categoryId}}"
+      type: query
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("status is 200", function () {
+          expect(res.status).to.equal(200);
+        });
+
+settings:
+  encodeUrl: true

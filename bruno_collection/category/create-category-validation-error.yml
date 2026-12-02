@@ -1,0 +1,27 @@
+info:
+  name: "Create Category - Validation Error"
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{baseUrl}}/category"
+  body:
+    type: json
+    data: |-
+      {}
+  headers:
+    - name: Content-Type
+      value: application/json
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("status is 400", function () {
+          expect(res.status).to.equal(400);
+        });
+
+settings:
+  encodeUrl: true

@@ -1,0 +1,39 @@
+info:
+  name: "Create User - Base Currency (UAH)"
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{baseUrl}}/user"
+  body:
+    type: json
+    data: |-
+      {
+        "name": "Olya"
+      }
+  headers:
+    - name: Content-Type
+      value: application/json
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        if (res.status === 201) bru.setVar("uahUserId", res.body.id);
+    - type: tests
+      code: |-
+        test("status is 201", function () {
+          expect(res.status).to.equal(201);
+        });
+
+        test("falls back to UAH", function () {
+          expect(res.body.default_currency_id).to.equal(bru.getVar("uahCurrencyId"));
+        });
+
+settings:
+  encodeUrl: true
+
+docs: |-
+  Якщо `default_currency_id` не передано, використовується базова валюта UAH.

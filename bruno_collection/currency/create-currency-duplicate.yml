@@ -1,0 +1,33 @@
+info:
+  name: "Create Currency - Duplicate"
+  type: http
+  seq: 5
+
+http:
+  method: POST
+  url: "{{baseUrl}}/currency"
+  body:
+    type: json
+    data: |-
+      {
+        "code": "USD",
+        "rate": 41.5
+      }
+  headers:
+    - name: Content-Type
+      value: application/json
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("status is 409", function () {
+          expect(res.status).to.equal(409);
+        });
+
+settings:
+  encodeUrl: true
+
+docs: |-
+  Код валюти унікальний -> 409 Conflict.

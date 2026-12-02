@@ -1,0 +1,39 @@
+info:
+  name: "Get Currencies"
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{baseUrl}}/currency"
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        if (res.status === 200) {
+          for (const c of res.body) {
+            bru.setVar(c.code.toLowerCase() + "CurrencyId", c.id);
+          }
+        }
+    - type: tests
+      code: |-
+        test("status is 200", function () {
+          expect(res.status).to.equal(200);
+        });
+
+        test("body is array", function () {
+          expect(res.body).to.be.an("array");
+        });
+
+        test("has seeded UAH, USD, EUR", function () {
+          const codes = res.body.map((c) => c.code);
+          expect(codes).to.include.members(["UAH", "USD", "EUR"]);
+        });
+
+settings:
+  encodeUrl: true
+
+docs: |-
+  Список валют. Міграція 0002 додає UAH (базова, rate = 1), USD та EUR. Зберігає їхні `id` у змінні `uahCurrencyId`, `usdCurrencyId`, `eurCurrencyId`.

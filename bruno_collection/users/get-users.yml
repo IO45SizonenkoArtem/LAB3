@@ -1,0 +1,24 @@
+info:
+  name: "Get Users"
+  type: http
+  seq: 6
+
+http:
+  method: GET
+  url: "{{baseUrl}}/users"
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("status is 200", function () {
+          expect(res.status).to.equal(200);
+        });
+
+        test("body is array", function () {
+          expect(res.body).to.be.an("array");
+        });
+
+settings:
+  encodeUrl: true

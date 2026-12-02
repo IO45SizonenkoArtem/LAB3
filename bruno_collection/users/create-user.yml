@@ -1,0 +1,42 @@
+info:
+  name: "Create User"
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{baseUrl}}/user"
+  body:
+    type: json
+    data: |-
+      {
+        "name": "Taras",
+        "default_currency_id": {{usdCurrencyId}}
+      }
+  headers:
+    - name: Content-Type
+      value: application/json
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        if (res.status === 201) bru.setVar("userId", res.body.id);
+    - type: tests
+      code: |-
+        test("status is 201", function () {
+          expect(res.status).to.equal(201);
+        });
+
+        test("default currency is USD", function () {
+          expect(res.body.default_currency_id).to.equal(bru.getVar("usdCurrencyId"));
+        });
+
+settings:
+  encodeUrl: true
+
+docs: |-
+  Створює користувача з валютою за замовчуванням (USD). Зберігає `id` у змінну `userId`.
+
+  Спершу виконайте Get Currencies.

@@ -1,0 +1,20 @@
+info:
+  name: "Get Record by ID"
+  type: http
+  seq: 8
+
+http:
+  method: GET
+  url: "{{baseUrl}}/record/{{recordId}}"
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("status is 200", function () {
+          expect(res.status).to.equal(200);
+        });
+
+settings:
+  encodeUrl: true
