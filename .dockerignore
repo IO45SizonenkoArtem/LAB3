@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.git/
+.github/
+.idea/
+.env
+requirements-dev.txt
+README.md
+bruno_collection/

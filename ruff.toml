@@ -1,0 +1,2 @@
+# Файли в migrations/ генерує Alembic, лінтер їх не перевіряє
+extend-exclude = ["migrations"]
